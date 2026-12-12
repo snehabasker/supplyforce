@@ -25,7 +25,7 @@ SupplyGraph API ──(Named Credential, Apex callout)──► SupplierRiskSync
 | Agentforce agent (Agent Script, 2 Apex actions, dedicated read-only agent user) | Published and active (v4); agent tests 27/27 and 24/27; 0 of 24 single-supplier lookups skipped. Open: list questions sometimes get a preamble instead of an action call. See [docs/agent.md](docs/agent.md) |
 | Real data | 8 accounts and 23 suppliers exported from the SupplyGraph warehouse; the Flow opened 3 Cases |
 | Live sync against SupplyGraph | Not yet: the Named Credential points at a placeholder until the API is reachable from Salesforce, so every sync records `Risk_Sync_Error__c` (the values from the export are kept) |
-| Data Cloud ingestion | Planned |
+| Data Cloud ingestion | In progress: Ingestion API connector created (via the API), schema in `datacloud/`, pusher `scripts/push_datacloud.py` tested offline. Blocked: the login app's token is refused by Data Cloud's token exchange ("invalid subject token") although `cdp_ingest_api`/`cdp_api` are granted; schema upload and data-stream creation are UI-only in this org |
 
 ## Design choices
 

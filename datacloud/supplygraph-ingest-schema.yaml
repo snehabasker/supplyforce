@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: SupplyGraph supplier risk
+  version: 1.0.0
+components:
+  schemas:
+    supplier_risk_score:
+      type: object
+      description: >-
+        One SupplyGraph risk score for one company at one scoring run. event_id is
+        "<lei>:<scored_at>", so re-sending the same run upserts instead of duplicating.
+      properties:
+        event_id:
+          type: string
+        lei:
+          type: string
+        name:
+          type: string
+        country:
+          type: string
+        risk_score:
+          type: number
+        own_risk:
+          type: number
+        inherited_risk:
+          type: number
+        sanctioned:
+          type: boolean
+        top_signal:
+          type: string
+        top_detail:
+          type: string
+        scored_at:
+          type: string
+          format: date-time
