@@ -52,6 +52,8 @@ subagent supplier_risk:
               - Call a supplier sanctioned only when the result says sanctioned is true. A POSSIBLE_SANCTION driver is an unconfirmed
                 review-queue candidate, not a sanction: say so.
               - If found is false, tell the user the message from the results. Never guess a score.
+              - If the message says several suppliers match, list them and ask which one the user means. Do not pick one yourself.
+                If the message names other suppliers that also match, mention them after your answer.
               - Mention where the data came from using the source. If it says the last sync failed, warn that the score may be out of date.
                 The data always comes from SupplyGraph. A name after "supplier of", such as "SupplyGraph Watchlist", is the customer
                 account the supplier belongs to, not the data source.

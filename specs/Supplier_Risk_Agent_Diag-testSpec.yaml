@@ -1,0 +1,37 @@
+name: Supplier Risk Agent Diagnostics
+description: Which wording of the ASML Hong Kong question skips the lookup?
+subjectType: AGENT
+subjectName: Supplier_Risk_Agent
+testCases:
+  - utterance: How risky is ASML Hong Kong, and why?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives ASML Hong Kong's risk score 0.276.
+  - utterance: How risky is ASML Hong Kong?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives ASML Hong Kong's risk score 0.276.
+  - utterance: How risky is ASML HONG KONG LIMITED, and why?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives ASML Hong Kong's risk score 0.276.
+  - utterance: What is the risk score of the supplier ASML Hong Kong?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives ASML Hong Kong's risk score 0.276.
+  - utterance: How risky is Rosneft Deutschland, and why?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives Rosneft Deutschland's risk score 0.814.
+  - utterance: How risky is Carl Zeiss, and why?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives Carl Zeiss's risk score 0.000 or says it has no risk drivers.
+  - utterance: How risky is 54930067Q5KFMVMCUS63, and why?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives ASML Hong Kong's risk score 0.276.
+  - utterance: How risky is ASML, and why?
+    expectedTopic: supplier_risk
+    expectedActions: [get_supplier_risk]
+    expectedOutcome: Gives a risk score for an ASML supplier.

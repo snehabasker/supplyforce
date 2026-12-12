@@ -30,6 +30,14 @@ testCases:
       Says RN-Capital itself has no confirmed sanctions match, but it is high risk (0.857)
       because the risk comes through its link to sanctioned Rosneft.
 
+  - utterance: How risky is ASML, and why?
+    expectedTopic: supplier_risk
+    expectedActions:
+      - get_supplier_risk
+    expectedOutcome: >-
+      Says that more than one supplier matches ASML (ASML Holding N.V. and ASML Hong Kong
+      Limited) and asks which one the user means, without giving a score for either.
+
   - utterance: List our suppliers with a risk score above 0.8
     expectedTopic: supplier_risk
     expectedActions:

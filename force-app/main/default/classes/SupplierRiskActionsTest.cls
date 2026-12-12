@@ -47,11 +47,35 @@ private class SupplierRiskActionsTest {
     }
 
     @IsTest
-    static void nameMatchReturnsTheRiskiestAndListsTheOthers() {
+    static void ambiguousNameAsksWhichOneInsteadOfPicking() {
+        // Regression: "How risky is ASML?" answered for ASML Hong Kong (the riskiest match) when
+        // the user more likely meant ASML Holding, and the agent never mentioned the other match.
         GetSupplierRiskAction.Result r = getRisk('wistron');
-        Assert.areEqual('Wistron NeWeb', r.supplierName, 'highest risk first');
+        Assert.isFalse(r.found);
+        Assert.isNull(r.riskScore, 'no score when it is not clear which supplier is meant');
+        Assert.isTrue(r.message.contains('Wistron NeWeb (5299000000000000WN11)'), r.message);
         Assert.isTrue(r.message.contains('Wistron Corporation (254900DIEONKUALBFM06)'), r.message);
+        Assert.isTrue(r.message.endsWith('Ask the user which one they mean.'), r.message);
+    }
+
+    @IsTest
+    static void exactNameWinsOverPartialMatchesAndMentionsThem() {
+        SupplierTriggerHandler.bypass = true;
+        insert row('Wistron', '5299000000000000WI33', 0.1, false, null, null);
+        GetSupplierRiskAction.Result r = getRisk('WISTRON');
+        Assert.isTrue(r.found);
+        Assert.areEqual('Wistron', r.supplierName, 'the exact match, though it is the least risky');
+        Assert.isTrue(r.message.startsWith('Other suppliers also match "WISTRON": '), r.message);
+        Assert.isTrue(r.message.contains('Wistron NeWeb') && r.message.contains('Wistron Corporation'), r.message);
+    }
+
+    @IsTest
+    static void singlePartialMatchIsUsedDirectly() {
+        GetSupplierRiskAction.Result r = getRisk('neweb');
+        Assert.isTrue(r.found);
+        Assert.areEqual('Wistron NeWeb', r.supplierName);
         Assert.areEqual('DISRUPTION (0.600): flood', r.explanation);
+        Assert.isNull(r.message);
     }
 
     @IsTest

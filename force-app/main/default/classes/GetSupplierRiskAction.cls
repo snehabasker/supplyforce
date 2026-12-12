@@ -87,15 +87,18 @@ public with sharing class GetSupplierRiskAction {
         }
 
         if (!rows.isEmpty()) {
-            fromRecord(res, rows[0]);
-            if (rows.size() > 1) {
-                List<String> others = new List<String>();
-                for (Integer i = 1; i < rows.size(); i++) {
-                    others.add(rows[i].Name + ' (' + rows[i].LEI__c + ')');
-                }
+            Supplier__c chosen = pick(rows, query);
+            if (chosen == null) {
+                // Several partial matches and none exact: picking one (say the riskiest) answers a
+                // question the user may not have asked. "ASML" matches ASML Holding and ASML Hong Kong.
                 res.message =
-                    'Several suppliers match "' + query + '"; this is the highest-risk one. Others: ' +
-                    String.join(others, '; ') + '.';
+                    'Several suppliers match "' + query + '": ' + describe(rows, null) +
+                    '. Ask the user which one they mean.';
+                return res;
+            }
+            fromRecord(res, chosen);
+            if (rows.size() > 1) {
+                res.message = 'Other suppliers also match "' + query + '": ' + describe(rows, chosen) + '.';
             }
             return res;
         }
@@ -105,6 +108,30 @@ public with sharing class GetSupplierRiskAction {
         res.message =
             'No Salesforce supplier matches "' + query + '". Give its 20-character LEI to look it up in SupplyGraph.';
         return res;
+    }
+
+    /** The only match, or the exact (case-insensitive) name match; null when it is ambiguous. */
+    @TestVisible
+    private static Supplier__c pick(List<Supplier__c> rows, String query) {
+        if (rows.size() == 1) {
+            return rows[0];
+        }
+        for (Supplier__c s : rows) {
+            if (s.Name.equalsIgnoreCase(query) || s.LEI__c == query.toUpperCase()) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    private static String describe(List<Supplier__c> rows, Supplier__c except) {
+        List<String> names = new List<String>();
+        for (Supplier__c s : rows) {
+            if (s != except) {
+                names.add(s.Name + ' (' + s.LEI__c + ')');
+            }
+        }
+        return String.join(names, '; ');
     }
 
     private static void fromRecord(Result res, Supplier__c s) {
