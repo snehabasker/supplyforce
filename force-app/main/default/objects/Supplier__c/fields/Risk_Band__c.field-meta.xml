@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risk_Band__c</fullName>
+    <description>Risk score bucketed for list views and reports. Thresholds match the escalation Flow (0.5).</description>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Risk_Score__c), "Unknown",
+IF(Risk_Score__c &gt;= 0.5, "High",
+IF(Risk_Score__c &gt;= 0.2, "Medium", "Low")))</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Risk Band</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

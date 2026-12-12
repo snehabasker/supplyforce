@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LEI__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Legal Entity Identifier of the customer, when it has one; lets loads upsert accounts idempotently.</description>
+    <externalId>true</externalId>
+    <label>LEI</label>
+    <length>20</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

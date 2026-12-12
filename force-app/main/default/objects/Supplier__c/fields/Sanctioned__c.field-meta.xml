@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sanctioned__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when SupplyGraph has a confirmed sanctions-list match for this company (not a review-queue candidate).</description>
+    <externalId>false</externalId>
+    <label>Sanctioned</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

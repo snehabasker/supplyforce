@@ -1,0 +1,6 @@
+{
+  "orgName": "supplyforce scratch",
+  "edition": "Developer",
+  "features": ["EnableSetPasswordInApi"],
+  "settings": { "lightningExperienceSettings": { "enableS1DesktopEnabled": true } }
+}

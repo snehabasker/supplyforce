@@ -1,0 +1,10 @@
+.sf/
+.sfdx/
+.localdevserver/
+node_modules/
+coverage/
+*.key
+*.pem
+.env
+__pycache__/
+.venv/

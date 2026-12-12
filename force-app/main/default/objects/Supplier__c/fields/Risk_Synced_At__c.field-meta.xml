@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risk_Synced_At__c</fullName>
+    <description>When the risk fields were last written by a successful SupplyGraph sync.</description>
+    <externalId>false</externalId>
+    <label>Risk Synced At</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

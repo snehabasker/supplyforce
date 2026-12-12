@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risk_Score__c</fullName>
+    <description>SupplyGraph total risk in [0, 1]: own risk plus risk inherited over ownership and supply links.</description>
+    <externalId>false</externalId>
+    <label>Risk Score</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>true</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
