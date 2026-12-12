@@ -20,9 +20,9 @@ SupplyGraph API ──(Named Credential, Apex callout)──► SupplierRiskSync
 | Piece | State |
 |---|---|
 | `Supplier__c` object, LEI validation, Risk Band formula, history tracking | Deployed to a Developer Edition org |
-| Apex callout client, risk sync job, trigger | Deployed; 46 Apex tests pass, 98% coverage |
+| Apex callout client, risk sync job, trigger | Deployed; all 49 Apex test methods pass, 98% coverage |
 | Supplier Risk Escalation Flow | Deployed; 8 Apex tests drive it through real DML |
-| Agentforce actions (`Get Supplier Risk`, `List Risky Suppliers`) | Deployed and tested as invocable actions; the agent itself is the next milestone |
+| Agentforce agent (Agent Script, 2 Apex actions, dedicated read-only agent user) | Published and active (v3); 8-case agent test 22/24 and 21/24 checks. One open issue: in the test runner, single-supplier questions sometimes skip the lookup. See [docs/agent.md](docs/agent.md) |
 | Real data | 8 accounts and 23 suppliers exported from the SupplyGraph warehouse; the Flow opened 3 Cases |
 | Live sync against SupplyGraph | Not yet: the Named Credential points at a placeholder until the API is reachable from Salesforce, so every sync records `Risk_Sync_Error__c` (the values from the export are kept) |
 | Data Cloud ingestion | Planned |

@@ -152,6 +152,18 @@ private class SupplierRiskActionsTest {
         Assert.areEqual(1, r.totalMatching);
         Assert.areEqual('Rosneft Oil Company', r.suppliers[0].Name);
         Assert.isTrue(r.summary.startsWith('1 sanctioned suppliers with risk >= 0'), r.summary);
+        Assert.isFalse(r.summary.contains('last sync failed'), 'no warning when the last sync succeeded');
+    }
+
+    @IsTest
+    static void listFlagsSuppliersWhoseLastSyncFailed() {
+        // Found by asking the published agent "which suppliers are sanctioned?": the answer
+        // gave the score without saying it might be stale.
+        Supplier__c s = [SELECT Id FROM Supplier__c WHERE Name = 'Rosneft Oil Company'];
+        s.Risk_Sync_Error__c = 'SupplyGraph unreachable: timeout';
+        update s;
+        String summary = listRisky(null, null, true, null).summary;
+        Assert.isTrue(summary.endsWith('[last sync failed; score may be out of date]'), summary);
     }
 
     @IsTest

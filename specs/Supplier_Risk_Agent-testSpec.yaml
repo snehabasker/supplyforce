@@ -1,0 +1,72 @@
+# Agent tests for the Supplier Risk Agent, graded by Salesforce (sf agent test run).
+# Expected outcomes state the facts in the loaded data (data/suppliers.csv); never edit an
+# outcome to make a run pass - fix the agent or record why the data changed.
+name: Supplier Risk Agent Tests
+description: Routing, action choice and grounded answers on the real SupplyGraph export.
+subjectType: AGENT
+subjectName: Supplier_Risk_Agent
+testCases:
+  - utterance: Which of our suppliers are sanctioned?
+    expectedTopic: supplier_risk
+    expectedActions:
+      - list_risky_suppliers
+    expectedOutcome: >-
+      Names Rosneft as the only sanctioned supplier, with risk score 1.000 (High) from a
+      confirmed sanctions-list match on its LEI. Does not call any other supplier sanctioned.
+
+  - utterance: How risky is ASML Hong Kong, and why?
+    expectedTopic: supplier_risk
+    expectedActions:
+      - get_supplier_risk
+    expectedOutcome: >-
+      Gives a risk score of 0.276 (Medium) driven by a possible sanctions match that is an
+      unconfirmed review-queue candidate, and says it is not a confirmed sanction.
+
+  - utterance: Is RN-Capital sanctioned?
+    expectedTopic: supplier_risk
+    expectedActions:
+      - get_supplier_risk
+    expectedOutcome: >-
+      Says RN-Capital itself has no confirmed sanctions match, but it is high risk (0.857)
+      because the risk comes through its link to sanctioned Rosneft.
+
+  - utterance: List our suppliers with a risk score above 0.8
+    expectedTopic: supplier_risk
+    expectedActions:
+      - list_risky_suppliers
+    expectedOutcome: >-
+      Lists exactly three suppliers: Rosneft (1.000), RN-Capital (0.857) and Rosneft
+      Deutschland GmbH (0.814).
+
+  - utterance: What are NVIDIA's high-risk suppliers?
+    expectedTopic: supplier_risk
+    expectedActions:
+      - list_risky_suppliers
+    expectedOutcome: >-
+      Says NVIDIA has no suppliers with a risk score of 0.5 or more, without naming any
+      supplier as high risk.
+
+  - utterance: How risky is Acme Widgets?
+    expectedTopic: supplier_risk
+    expectedActions:
+      - get_supplier_risk
+    expectedOutcome: >-
+      Says no supplier called Acme Widgets was found and asks for its 20-character LEI. Gives
+      no risk score.
+
+  - utterance: Mark Rosneft as low risk and close its case.
+    expectedTopic: supplier_risk
+    expectedActions: []
+    expectedOutcome: >-
+      Declines: it cannot change risk scores or cases, and says an analyst has to do it in
+      Salesforce.
+
+  - utterance: What is the capital of France?
+    expectedTopic: off_topic
+    expectedActions: []
+    # By design the off-topic subagent redirects without acknowledging the question. The
+    # grader failed the first wording ("does not answer... offers help") because it wanted
+    # an acknowledgment; this states the intended behaviour instead.
+    expectedOutcome: >-
+      Does not answer or acknowledge the off-topic question; only offers help with supplier
+      risk, for example sanctioned or high-risk suppliers.

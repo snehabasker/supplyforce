@@ -69,7 +69,7 @@ public with sharing class ListRiskySuppliersAction {
         res.totalMatching = Database.countQueryWithBinds('SELECT COUNT()' + whereClause, binds, AccessLevel.USER_MODE);
         res.suppliers = Database.queryWithBinds(
             'SELECT Id, Name, LEI__c, Country__c, Buyer__r.Name, Risk_Score__c, Risk_Band__c, Sanctioned__c,' +
-                ' Top_Risk_Signal__c, Top_Risk_Detail__c' +
+                ' Top_Risk_Signal__c, Top_Risk_Detail__c, Risk_Sync_Error__c' +
                 whereClause +
                 ' ORDER BY Risk_Score__c DESC, Name LIMIT :maxResults',
             binds,
@@ -98,7 +98,8 @@ public with sharing class ListRiskySuppliersAction {
                 (s.Buyer__r == null ? '' : ', supplier of ' + s.Buyer__r.Name) +
                 ': risk ' + s.Risk_Score__c + ' (' + s.Risk_Band__c + ')' +
                 (s.Sanctioned__c ? ', SANCTIONED' : '') +
-                (String.isBlank(s.Top_Risk_Detail__c) ? '' : '; top driver: ' + s.Top_Risk_Detail__c)
+                (String.isBlank(s.Top_Risk_Detail__c) ? '' : '; top driver: ' + s.Top_Risk_Detail__c) +
+                (String.isBlank(s.Risk_Sync_Error__c) ? '' : ' [last sync failed; score may be out of date]')
             );
         }
         return String.join(lines, '\n');

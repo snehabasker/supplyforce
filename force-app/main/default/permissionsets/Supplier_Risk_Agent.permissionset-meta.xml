@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses><apexClass>GetSupplierRiskAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ListRiskySuppliersAction</apexClass><enabled>true</enabled></classAccesses>
+    <description>What the Supplier Risk Agent's user may do: read suppliers and their buyer accounts, run the two risk actions, call SupplyGraph. Read-only: the agent proposes nothing and changes nothing.</description>
+    <externalCredentialPrincipalAccesses><enabled>true</enabled><externalCredentialPrincipal>SupplyGraph-Default</externalCredentialPrincipal></externalCredentialPrincipalAccesses>
+    <fieldPermissions><editable>false</editable><field>Account.LEI__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Buyer__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Country__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Inherited_Risk__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.LEI__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Own_Risk__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Risk_Band__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Risk_Score__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Risk_Sync_Error__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Risk_Synced_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Sanctioned__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Top_Risk_Detail__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Supplier__c.Top_Risk_Signal__c</field><readable>true</readable></fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Supplier Risk Agent</label>
+    <license>Einstein Agent</license>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Supplier__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>UserExternalCredential</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+</PermissionSet>
