@@ -83,3 +83,63 @@ def test_push_stops_at_the_first_rejected_batch() -> None:
     with pytest.raises(pd.IngestError, match="records 200-399 failed \\(400\\)"):
         pd.push(http, "https://t", "dc", "s", [{"event_id": str(i)} for i in range(450)])
     assert len(http.calls) == 2
+
+
+def fake_sf(display_token: str, real_token: str | None):
+    calls = []
+
+    def run(*args):
+        calls.append(args)
+        if args[:2] == ("org", "display"):
+            return {"instanceUrl": "https://x.my.salesforce.com", "accessToken": display_token}
+        if args[:3] == ("org", "auth", "show-access-token"):
+            return {"accessToken": real_token} if real_token else {}
+        raise AssertionError(args)
+
+    return run, calls
+
+
+def test_sf_login_takes_the_token_from_show_access_token_not_org_display():
+    # Regression: `sf org display` redacts the token; sending the placeholder made the
+    # Data Cloud exchange fail with "invalid subject token".
+    run, calls = fake_sf("[REDACTED - use org auth show-access-token]", "00Dxx!real")
+    assert pd.sf_login("dev", run=run) == ("https://x.my.salesforce.com", "00Dxx!real")
+    assert ("org", "auth", "show-access-token", "-o", "dev") in calls
+
+
+@pytest.mark.parametrize("real", [None, "[REDACTED]"])
+def test_sf_login_refuses_a_missing_or_redacted_token(real):
+    run, _ = fake_sf("[REDACTED]", real)
+    with pytest.raises(pd.IngestError, match="could not get an access token"):
+        pd.sf_login("dev", run=run)
+
+
+def test_schema_fields_read_the_committed_schema():
+    fields = pd.schema_fields(pd.SCHEMA_FILE.read_text(encoding="utf-8"))
+    types = {f["name"]: f["dataType"] for f in fields}
+    assert next(iter(types)) == "event_id" and len(types) == 11
+    assert types["risk_score"] == "Number" and types["sanctioned"] == "Boolean"
+    assert types["scored_at"] == "DateTime" and types["lei"] == "Text"
+
+
+def test_schema_fields_reject_an_unknown_type():
+    yaml_text = "components:\n  schemas:\n    x:\n      properties:\n        when:\n          type: integer\n"
+    with pytest.raises(pd.IngestError, match="unsupported type 'integer'"):
+        pd.schema_fields(yaml_text)
+
+
+def test_upload_schema_puts_the_ingestapi_shape_the_connect_api_accepts():
+    # Shape found against the live org: schemaType IngestApi, label = object name, no isPrimaryKey.
+    http = FakeHttp((200, {"schemas": []}))
+    pd.upload_schema(http, "https://x.my.salesforce.com/", "tok", "1WMxx", [{"name": "lei", "label": "lei",
+                                                                              "dataType": "Text"}])
+    method, url, _headers, body = http.calls[0]
+    assert method == "PUT" and url.endswith("/services/data/v66.0/ssot/connections/1WMxx/schema")
+    schema = json.loads(body)["schemas"][0]
+    assert schema["schemaType"] == "IngestApi" and schema["label"] == schema["name"] == "supplier_risk_score"
+    assert "isPrimaryKey" not in json.dumps(schema)
+
+
+def test_upload_schema_failure_is_an_error():
+    with pytest.raises(pd.IngestError, match=r"schema upload failed \(400\)"):
+        pd.upload_schema(FakeHttp((400, [{"errorCode": "INVALID_API_INPUT"}])), "https://x", "t", "c", [])
